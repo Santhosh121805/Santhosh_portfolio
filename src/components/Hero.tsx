@@ -1,15 +1,14 @@
 import { motion } from "framer-motion";
-import { FaLinkedin, FaGithub, FaTwitter, FaYoutube, FaInstagram } from "react-icons/fa";
+import { FaLinkedin, FaGithub, FaTwitter, FaInstagram } from "react-icons/fa";
 import HexFrame from "./HexFrame";
 import GlowButton from "./GlowButton";
 
 const Hero = () => {
   const socialLinks = [
-    { icon: FaLinkedin, url: "#" },
-    { icon: FaGithub, url: "#" },
-    { icon: FaTwitter, url: "#" },
-    { icon: FaYoutube, url: "#" },
-    { icon: FaInstagram, url: "#" },
+    { icon: FaLinkedin, url: "https://www.linkedin.com/in/santhosh-s-9a7251308" },
+    { icon: FaGithub, url: "https://github.com/Santhosh121805" },
+    { icon: FaTwitter, url: "https://x.com/Santhos05312808" },
+    { icon: FaInstagram, url: "https://www.instagram.com/ssanthoshs418/" },
   ];
 
   return (
@@ -23,23 +22,29 @@ const Hero = () => {
             transition={{ duration: 0.8 }}
             className="space-y-6"
           >
-            <h2 className="text-xl md:text-2xl font-heading font-semibold text-foreground">
-              Hola, It's Me
+            <h2 className="text-xl md:text-2xl font-heading font-semibold text-foreground text-white">
+              Hello World, It's Me
             </h2>
-            
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-heading font-bold text-foreground leading-tight">
-              Azar
+
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-heading font-bold text-foreground text-white leading-tight">
+              Santhosh S
             </h1>
-            
-            <h3 className="text-2xl md:text-4xl font-heading font-bold text-foreground">
-              And I'm a <span className="text-neon">Microsoft</span>
+
+            <h3 className="text-2xl md:text-4xl font-heading font-bold text-foreground text-white">
+              And I'm a Cloud, ML & Kubernetes Developer
             </h3>
-            
-            <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed">
-              In the binary ballet, where code whispers tales untold,
-              I'm a dev++author, crafting dreams in pixels
-              and stories in code.
-            </p>
+
+            <div className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed space-y-3">
+              <p>
+                I build intelligent cloud architectures,
+                deploy scalable services with Kubernetes,
+                and create AI-powered applications that solve real problems.
+              </p>
+
+              <p>
+                Passionate about automation, distributed systems, and full-stack innovation.
+              </p>
+            </div>
 
             {/* Social Icons */}
             <div className="flex gap-4 pt-4">
@@ -64,7 +69,7 @@ const Hero = () => {
               transition={{ delay: 0.6 }}
               className="pt-6"
             >
-              <GlowButton>தமிழ் நண்றும் பிறர் தர வாரா</GlowButton>
+              <GlowButton>எனம் போல் வாழ்க்கை</GlowButton>
             </motion.div>
           </motion.div>
 
@@ -76,11 +81,13 @@ const Hero = () => {
             className="flex justify-center lg:justify-end"
           >
             <HexFrame size="lg">
-              <img
-                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=1000&fit=crop"
-                alt="Azar - Developer Portrait"
-                className="w-full h-full object-cover"
-              />
+                {/* image updated - trigger HMR */}
+                <img
+                  src="/images/portrait.jpeg"
+                  onError={(e) => (e.currentTarget.src = "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=1000&fit=crop")}
+                  alt="Santhosh S - Developer Portrait"
+                  className="w-full h-full object-cover"
+                />
             </HexFrame>
           </motion.div>
         </div>

@@ -15,11 +15,13 @@ const About = () => {
             className="flex justify-center lg:justify-start"
           >
             <HexFrame size="md" glowIntensity="medium">
-              <img
-                src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=600&h=600&fit=crop"
-                alt="Azar Speaking"
-                className="w-full h-full object-cover"
-              />
+               <img
+                  src="/images/portrait2.jpeg"
+                  onError={(e) => (e.currentTarget.src = "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=1000&fit=crop")}
+                  alt="Santhosh S - Developer Portrait"
+                  className="w-full h-full object-cover"
+                />
+              
             </HexFrame>
           </motion.div>
 
@@ -37,17 +39,13 @@ const About = () => {
             
             <div className="space-y-4 text-muted-foreground text-base md:text-lg leading-relaxed">
               <p>
-                Your friendly neighborhood ServiceNow sorcerer at Eviden! As a Developer Recognized as Microsoft MVP in 
-                Artificial Intelligence, I also have expertise in Java and scripting, i also have expertise in AI and ML and azure 
-                services, as a C# Corner MVP and Microsoft Community Champion, I juggle code like a wizard juggles 
-                spells. When I'm not taming the tech dragons. As a mentor, I sprinkle Techy dust on aspiring tech 
-                enthusiasts, because let's face it, coding should be enchanting! Right? 🧙
+                I’m a developer skilled in AI/ML, Azure, Java, Python, JavaScript, and full-stack engineering, currently building cloud-ready intelligent solutions.
+                I’ve built platforms across AI healthcare, decentralized finance, blockchain credit scoring, intelligent code analysis, and travel automation.
+                Passionate about creating scalable systems and mentoring the next generation of developers.
               </p>
               
               <p>
-                Wordsmithing in blogs, tech books, and international stages – I'm on a mission to make tech as 
-                entertaining as a comedy show. Join my geeky gala, where learning feels like a laughter-filled 
-                rollercoaster. Let's code, crack jokes, and conquer the tech universe together!
+                From hackathons and developer meetups to volunteering and mentoring, I stay deeply involved in the tech community. I enjoy helping students, contributing to events, and learning from diverse teams and real challenges.
               </p>
             </div>
           </motion.div>
