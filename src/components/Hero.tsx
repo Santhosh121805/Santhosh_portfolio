@@ -31,7 +31,7 @@ const Hero = () => {
             </h1>
 
             <h3 className="text-2xl md:text-4xl font-heading font-bold text-foreground text-white">
-              And I'm a Cloud, ML & Kubernetes Developer
+              And I'm a GenAI, ML & Cloud Developer
             </h3>
 
             <div className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed space-y-3">

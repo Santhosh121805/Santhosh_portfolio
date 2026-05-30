@@ -17,6 +17,10 @@ const Speciality: React.FC = () => {
     { name: "Git", image: "/images/git.png" },
     { name: "Web3", image: "/images/web3.jpg" },
     { name: "Unity", image: "/images/unity.png" },
+    { name: "Huggingface", image: "/images/huggingface.jpg" },
+    { name: "OpenAI", image: "/images/openai.webp" },
+    { name: "LlamaIndex", image: "/images/llamaindex.png" },
+    { name: "Gen AI", image: "/images/genai.png" },
   ];
 
   return (

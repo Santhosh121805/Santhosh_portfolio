@@ -39,7 +39,7 @@ const About = () => {
             
             <div className="space-y-4 text-muted-foreground text-base md:text-lg leading-relaxed">
               <p>
-                I’m a developer skilled in AI/ML, Azure, Java, Python, JavaScript, and full-stack engineering, currently building cloud-ready intelligent solutions.
+                I’m a developer skilled in GenAI , AI/ML, Azure, Java, Python, JavaScript, and full-stack engineering, currently building cloud-ready intelligent solutions.
                 I’ve built platforms across AI healthcare, decentralized finance, blockchain credit scoring, intelligent code analysis, and travel automation.
                 Passionate about creating scalable systems and mentoring the next generation of developers.
               </p>
