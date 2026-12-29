@@ -69,7 +69,9 @@ const Hero = () => {
               transition={{ delay: 0.6 }}
               className="pt-6"
             >
-              <GlowButton>எனம் போல் வாழ்க்கை</GlowButton>
+              <GlowButton>
+                <strong>Nothing beats hardwork</strong>
+              </GlowButton>
             </motion.div>
           </motion.div>
 
