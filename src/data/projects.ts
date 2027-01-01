@@ -38,8 +38,8 @@ export const projects: Project[] = [
     ],
     repoUrl: "https://github.com/Santhosh121805",
     liveUrl: "https://www.figma.com/",
-    year: "2026",
-    role: "UI/UX Designer"
+    year: "Year TBD",
+    role: "Role TBD"
   },
   {
     id: "devplanet",
