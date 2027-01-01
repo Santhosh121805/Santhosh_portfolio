@@ -1,149 +1,204 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ExternalLink, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { projects } from "@/data/projects";
+import type { Project } from "@/data/projects";
 
-interface ProjectProps {
-  id: string;
-  title: string;
-  image: string;
-  description: string;
-  repo: string;
-  live: string;
-  technologies: string[];
+interface ProjectSceneProps {
+  project: Project;
+  index: number;
+  reduceMotion: boolean;
 }
 
-const projects: ProjectProps[] = [
-  {
-    id: "devplanet",
-    title: "Dev/Planet",
-    image: "/images/Devplanet.png",
-    description: "A comprehensive developer community platform where programmers can connect, share projects, and collaborate on innovative solutions.",
-    repo: "https://github.com/Santhosh121805/Dev-planet",
-    live: "https://dev-planet-c6b7ja65b-ssanthoshs418-gmailcoms-projects.vercel.app/?_vercel_share=NpoGS89yun5dv2YV80XK3ncSCEiBp8dP",
-    technologies: ["React", "Node.js", "MongoDB", "Express"]
-  },
-  {
-    id: "codeguard",
-    title: "Code Guard",
-    image: "/images/code-guard.png",
-    description: "AI-powered code security analyzer that detects vulnerabilities and provides intelligent recommendations for secure coding practices.",
-    repo: "https://github.com/Santhosh121805/Code-guard",
-    live: "https://v0-code-guardian-ai-design-cwjr07nr3.vercel.app/",
-    technologies: ["Python", "AI/ML", "FastAPI", "React"]
-  },
-  {
-    id: "lumisight",
-    title: "Lumisight",
-    image: "/images/lumisight.png",
-    description: "Advanced retina vision care application providing AI-driven diagnostics and personalized treatment recommendations.",
-    repo: "https://github.com/Santhosh121805/lumisight",
-    live: "https://retinamate-vision-care-fbmhu0ygx.vercel.app?_vercel_share=XZsleLUHooeC7AeSLbn8e8TeyyREMkgG",
-    technologies: ["AI/ML", "Computer Vision", "Next.js", "TensorFlow"]
-  },
-  {
-    id: "basedcredit",
-    title: "based.credit",
-    image: "/images/based.credit.png",
-    description: "Decentralized credit scoring system built on blockchain technology, providing transparent and fair financial assessments.",
-    repo: "https://github.com/Santhosh121805/based.credit",
-    live: "https://trust-ai-weave-bdlo2kxci-ssanthoshs418-gmailcoms-projects.vercel.app/",
-    technologies: ["Blockchain", "Web3", "Solidity", "React"]
-  },
-  {
-    id: "tripai",
-    title: "Trip.AI",
-    image: "/images/trip.ai.png",
-    description: "Intelligent travel planning assistant that creates personalized itineraries using AI and real-time data analysis.",
-    repo: "https://github.com/Santhosh121805/TripAI_Repilt",
-    live: "https://tripai-repilt.onrender.com/",
-    technologies: ["AI/ML", "Python", "React", "APIs"]
+const ProjectArt = ({ project }: { project: Project }) => {
+  const [failed, setFailed] = useState(false);
+
+  if (failed) {
+    return (
+      <div
+        className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_top,hsl(var(--neon-aqua)/0.35),transparent_55%),linear-gradient(135deg,hsl(var(--dark-card)),hsl(var(--background)))] px-8 text-center"
+        role="img"
+        aria-label={`${project.title} project image unavailable`}
+      >
+        <span className="font-heading text-2xl font-bold text-neon md:text-4xl">{project.title}</span>
+      </div>
+    );
   }
-];
-
-const MyProjects: React.FC = () => {
-  const navigate = useNavigate();
-
-  const handleViewProject = (projectId: string) => {
-    navigate(`/project/${projectId}`);
-  };
 
   return (
-    <section id="projects" className="py-20 px-6 md:px-12 lg:px-20">
-      <div className="container mx-auto">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-center mb-14"
-        >
-          My <span className="text-neon">Projects</span>
-        </motion.h2>
+    <img
+      src={project.image}
+      alt={`${project.title} project preview`}
+      className="h-full w-full object-cover"
+      onError={() => setFailed(true)}
+    />
+  );
+};
 
-        <div className="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project, index) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="bg-card border border-border rounded-xl overflow-hidden hover:border-neon/50 transition-all duration-300 group"
+const ProjectScene = ({ project, index, reduceMotion }: ProjectSceneProps) => {
+  const titleId = `project-${project.id}-title`;
+  const imageOnLeft = index % 2 === 0;
+
+  return (
+    <section
+      aria-labelledby={titleId}
+      className="project-scene relative h-[100svh] min-h-[560px] snap-start overflow-hidden bg-background"
+    >
+      <div className="projects-letterbox-top" aria-hidden="true" />
+      <div className="projects-letterbox-bottom" aria-hidden="true" />
+      <div className="projects-grain pointer-events-none absolute inset-0 z-20" aria-hidden="true" />
+
+      <div className="relative z-10 mx-auto grid h-full max-w-[1600px] grid-cols-1 items-center gap-3 px-5 pb-16 pt-24 md:grid-cols-[minmax(0,1.18fr)_minmax(320px,0.82fr)] md:gap-10 md:px-12 md:pb-14 md:pt-28 lg:px-20">
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, scale: 0.94 }}
+          whileInView={reduceMotion ? undefined : { opacity: 1, scale: 1 }}
+          viewport={{ amount: 0.5 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className={`relative flex min-h-0 items-center justify-center ${imageOnLeft ? "md:order-1" : "md:order-2"}`}
+        >
+          <div className="absolute h-[70%] w-[78%] rounded-full bg-neon/20 blur-3xl" aria-hidden="true" />
+          <div className="relative h-[30vh] min-h-[210px] w-full max-w-[760px] overflow-hidden rounded-lg border border-neon/35 shadow-[0_0_55px_hsl(var(--neon-aqua)/0.22)] md:h-[58vh] md:max-h-[620px]">
+            <ProjectArt project={project} />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10" aria-hidden="true" />
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 32 }}
+          whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+          viewport={{ amount: 0.5 }}
+          transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          className={`min-w-0 ${imageOnLeft ? "md:order-2" : "md:order-1"}`}
+        >
+          <div className="rounded-md bg-background/55 px-2 py-2 backdrop-blur-[2px] md:bg-transparent md:p-0">
+            <h3
+              id={titleId}
+              className="font-heading text-[clamp(2.15rem,3vw,4.25rem)] font-bold leading-[0.82] tracking-[-0.055em] text-neon"
             >
-              <div className="relative overflow-hidden">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              {project.title}
+            </h3>
+            <p className="mt-3 text-sm font-medium text-white md:mt-5 md:text-xl">{project.tagline}</p>
+
+            <div className="mt-4 flex gap-3 md:mt-7">
+              <Link
+                to={`/project/${project.id}`}
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-neon px-5 py-3 text-sm font-bold text-background shadow-[0_0_25px_hsl(var(--neon-aqua)/0.35)] transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                View project <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-neon px-5 py-3 text-sm font-bold text-neon transition-colors hover:bg-neon/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                Live demo <ExternalLink size={16} aria-hidden="true" />
+              </a>
+            </div>
+
+            <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-white/25 pt-3 text-[10px] uppercase tracking-[0.16em] text-white/85 md:mt-8 md:grid-cols-3 md:text-xs">
+              <div className="col-span-2 md:col-span-1">
+                <span className="block text-neon">Stack</span>
+                <span>{project.technologies.slice(0, 4).join(" / ")}</span>
               </div>
-              
-              <div className="p-6 space-y-4">
-                <h3 className="text-xl font-heading font-bold text-foreground">
-                  {project.title}
-                </h3>
-                
-                <p className="text-muted-foreground text-sm line-clamp-3">
-                  {project.description}
-                </p>
-                
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.technologies.slice(0, 3).map((tech, idx) => (
-                    <span
-                      key={idx}
-                      className="px-2 py-1 bg-neon/10 text-neon text-xs rounded-full border border-neon/30"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                  {project.technologies.length > 3 && (
-                    <span className="px-2 py-1 bg-muted/20 text-muted-foreground text-xs rounded-full">
-                      +{project.technologies.length - 3} more
-                    </span>
-                  )}
-                </div>
-                
-                <div className="flex gap-3">
-                  <button
-                    onClick={() => handleViewProject(project.id)}
-                    className="flex-1 bg-neon text-background font-semibold py-2 px-4 rounded-lg hover:bg-neon/90 transition-colors duration-200"
-                  >
-                    View Details
-                  </button>
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-4 py-2 border border-neon text-neon rounded-lg hover:bg-neon/10 transition-colors duration-200"
-                  >
-                    Live Demo
-                  </a>
-                </div>
+              <div>
+                <span className="block text-neon">Role</span>
+                <span>{project.role}</span>
               </div>
-            </motion.div>
-          ))}
-        </div>
+              <div>
+                <span className="block text-neon">Year</span>
+                <span>{project.year}</span>
+              </div>
+            </div>
+          </div>
+        </motion.div>
       </div>
+    </section>
+  );
+};
+
+const MyProjects = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const sceneRefs = useRef<(HTMLElement | null)[]>([]);
+  const [activeScene, setActiveScene] = useState(0);
+  const [sectionInView, setSectionInView] = useState(false);
+  const reduceMotion = Boolean(useReducedMotion());
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const updateActiveScene = () => {
+      const sectionRect = section.getBoundingClientRect();
+      const sectionCenter = sectionRect.top + sectionRect.height / 2;
+      let closestIndex = 0;
+      let closestDistance = Number.POSITIVE_INFINITY;
+
+      sceneRefs.current.forEach((scene, index) => {
+        if (!scene) return;
+        const rect = scene.getBoundingClientRect();
+        const distance = Math.abs(rect.top + rect.height / 2 - sectionCenter);
+        if (distance < closestDistance) {
+          closestDistance = distance;
+          closestIndex = index;
+        }
+      });
+
+      setActiveScene(closestIndex);
+    };
+
+    const sectionObserver = new IntersectionObserver(
+      ([entry]) => setSectionInView(entry.isIntersecting),
+      { threshold: 0.08 }
+    );
+    sectionObserver.observe(section);
+    section.addEventListener("scroll", updateActiveScene, { passive: true });
+    updateActiveScene();
+
+    return () => {
+      sectionObserver.disconnect();
+      section.removeEventListener("scroll", updateActiveScene);
+    };
+  }, []);
+
+  return (
+    <section
+      id="projects"
+      ref={sectionRef}
+      className="projects-scroll-snap h-[100svh] snap-y snap-proximity overflow-y-auto overflow-x-hidden"
+    >
+      {sectionInView && (
+        <>
+          <div
+            aria-hidden="true"
+            className="fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-2 rounded-md border border-neon/30 bg-background/85 px-3 py-2 backdrop-blur md:flex"
+          >
+            <span className="text-[10px] tracking-[0.25em] text-neon">SCENE</span>
+            <span className="font-heading text-sm font-bold text-white">
+              {String(activeScene + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
+            </span>
+          </div>
+          <div
+            aria-hidden="true"
+            className="fixed right-3 top-24 z-40 rounded-full border border-neon/40 bg-background/90 px-3 py-1 text-[10px] font-bold tracking-[0.18em] text-neon backdrop-blur md:hidden"
+          >
+            {String(activeScene + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
+          </div>
+        </>
+      )}
+
+      {projects.map((project, index) => (
+        <div
+          key={project.id}
+          className="snap-start"
+          ref={(node) => {
+            sceneRefs.current[index] = node;
+          }}
+        >
+          <ProjectScene project={project} index={index} reduceMotion={reduceMotion} />
+        </div>
+      ))}
     </section>
   );
 };
