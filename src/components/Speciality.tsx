@@ -15,6 +15,7 @@ const Speciality: React.FC = () => {
     { name: "Docker", image: "/images/docker.png" },
     { name: "Kubernetes", image: "/images/kubernetes.png" },
     { name: "Git", image: "/images/git.png" },
+    { name: "Figma", image: "/images/figma.svg" },
     { name: "Web3", image: "/images/web3.jpg" },
     { name: "Unity", image: "/images/unity.png" },
     { name: "Huggingface", image: "/images/huggingface.jpg" },
