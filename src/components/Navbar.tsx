@@ -15,9 +15,9 @@ const Navbar = () => {
   const navItems = [
     { name: "Home", path: "/" },
     { name: "About", path: "#about" },
+    { name: "Projects", path: "#projects" },
     { name: "Contributions", path: "#contributions" },
     { name: "Latest", path: "#latest" },
-    { name: "Nostaljoy", path: "#nostaljoy" },
   ];
 
   return (
