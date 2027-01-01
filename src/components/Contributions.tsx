@@ -6,17 +6,17 @@ const Contributions = () => {
     {
       icon: FaMicrophone,
       title: "Speaking",
-      description: "International conferences, tech meetups, and community events sharing knowledge and inspiring developers worldwide.",
+      description: "Participating in college and community tech meetups, sharing what I learn, and helping fellow students.",
     },
     {
       icon: FaLaptopCode,
       title: "Writing",
-      description: "Technical blogs, tech books, and tutorials helping developers learn and master new technologies and best practices.",
+      description: "Writing blogs and tutorials while learning new technologies and documenting my progress.",
     },
     {
       icon: FaUsers,
       title: "Mentoring",
-      description: "Guiding aspiring developers, conducting workshops, and building thriving tech communities across the globe.",
+      description: "Helping fellow students, sharing resources, and learning together through workshops and study groups.",
     },
   ];
 
